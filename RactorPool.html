@@ -6,7 +6,7 @@
 <title>
   Class: RactorPool
   
-    &mdash; Documentation by YARD 0.9.45
+    &mdash; Documentation by YARD 0.9.49
   
 </title>
 
@@ -308,7 +308,7 @@ passed to a result handler running in a separate thread.</p>
         <li class="public ">
   <span class="summary_signature">
     
-      <a href="#initialize-instance_method" title="#initialize (instance method)">#<strong>initialize</strong>(size: Etc.nprocessors, worker:, strategy: :coordinator, name: nil, on_error: nil) {|result| ... } &#x21d2; RactorPool </a>
+      <a href="#initialize-instance_method" title="#initialize (instance method)">#<strong>initialize</strong>(size: Etc.nprocessors, worker:, strategy: :coordinator, name: nil, on_error: nil) {|result, arg0| ... } &#x21d2; RactorPool </a>
     
 
     
@@ -351,72 +351,6 @@ passed to a result handler running in a separate thread.</p>
 </li>
 
       
-        <li class="public ">
-  <span class="summary_signature">
-    
-      <a href="#start_collector-instance_method" title="#start_collector (instance method)">#<strong>start_collector</strong>  &#x21d2; Thread<sup>?</sup> </a>
-    
-
-    
-  </span>
-  
-  
-  
-  
-  
-  
-  
-
-  
-    <span class="summary_desc"><div class='inline'></div></span>
-  
-</li>
-
-      
-        <li class="public ">
-  <span class="summary_signature">
-    
-      <a href="#start_coordinator-instance_method" title="#start_coordinator (instance method)">#<strong>start_coordinator</strong>  &#x21d2; Ractor </a>
-    
-
-    
-  </span>
-  
-  
-  
-  
-  
-  
-  
-
-  
-    <span class="summary_desc"><div class='inline'></div></span>
-  
-</li>
-
-      
-        <li class="public ">
-  <span class="summary_signature">
-    
-      <a href="#start_workers-instance_method" title="#start_workers (instance method)">#<strong>start_workers</strong>  &#x21d2; Array[Ractor] </a>
-    
-
-    
-  </span>
-  
-  
-  
-  
-  
-  
-  
-
-  
-    <span class="summary_desc"><div class='inline'></div></span>
-  
-</li>
-
-      
     </ul>
     
   
@@ -427,7 +361,7 @@ passed to a result handler running in a separate thread.</p>
     <div class="method_details first">
   <h3 class="signature first" id="initialize-instance_method">
   
-    #<strong>initialize</strong>(size: Etc.nprocessors, worker:, strategy: :coordinator, name: nil, on_error: nil) {|result| ... } &#x21d2; <tt><span class='object_link'><a href="" title="RactorPool (class)">RactorPool</a></span></tt> 
+    #<strong>initialize</strong>(size: Etc.nprocessors, worker:, strategy: :coordinator, name: nil, on_error: nil) {|result, arg0| ... } &#x21d2; <tt><span class='object_link'><a href="" title="RactorPool (class)">RactorPool</a></span></tt> 
   
 
   
@@ -553,7 +487,7 @@ passed to a result handler running in a separate thread.</p>
         <span class='name'>worker:</span>
       
       
-        <span class='type'>(<tt>^(untyped) -&gt; untyped</tt>)</span>
+        <span class='type'>(<tt>Proc</tt>)</span>
       
       
       
@@ -603,7 +537,7 @@ passed to a result handler running in a separate thread.</p>
         <span class='name'>on_error:</span>
       
       
-        <span class='type'>(<tt>^(Exception) -&gt; void</tt>, <tt>nil</tt>)</span>
+        <span class='type'>(<tt>Proc</tt>, <tt>nil</tt>)</span>
       
       
         <em class="default">(defaults to: <tt>nil</tt>)</em>
@@ -613,6 +547,19 @@ passed to a result handler running in a separate thread.</p>
   
 </ul>
 
+<p class="tag_title">Yields:</p>
+<ul class="yield">
+  
+    <li>
+      
+      
+        <span class='type'></span>
+      
+      
+      
+    </li>
+  
+</ul>
 <p class="tag_title">Yield Parameters:</p>
 <ul class="yieldparam">
   
@@ -627,6 +574,30 @@ passed to a result handler running in a separate thread.</p>
       
         &mdash;
         <div class='inline'><p>the result returned by the worker proc</p></div>
+      
+    </li>
+  
+    <li>
+      
+        <span class='name'>arg0</span>
+      
+      
+        <span class='type'>(<tt>Object</tt>)</span>
+      
+      
+      
+    </li>
+  
+</ul>
+<p class="tag_title">Yield Returns:</p>
+<ul class="yieldreturn">
+  
+    <li>
+      
+      
+        <span class='type'>(<tt>void</tt>)</span>
+      
+      
       
     </li>
   
@@ -974,370 +945,14 @@ passed to a result handler running in a separate thread.</p>
 </table>
 </div>
     
-      <div class="method_details ">
-  <h3 class="signature " id="start_collector-instance_method">
-  
-    #<strong>start_collector</strong>  &#x21d2; <tt>Thread</tt><sup>?</sup> 
-  
-
-  
-
-  
-</h3><div class="docstring">
-  <div class="discussion">
-    
-
-  </div>
-</div>
-<div class="tags">
-  
-<p class="tag_title">Returns:</p>
-<ul class="return">
-  
-    <li>
-      
-      
-        <span class='type'>(<tt>Thread</tt>, <tt>nil</tt>)</span>
-      
-      
-      
-    </li>
-  
-</ul>
-
-</div><table class="source_code">
-  <tr>
-    <td>
-      <pre class="lines">
-
-
-305
-306
-307
-308
-309
-310
-311
-312
-313
-314
-315
-316
-317
-318
-319
-320
-321
-322
-323
-324
-325</pre>
-    </td>
-    <td>
-      <pre class="code"><span class="info file"># File 'lib/ractor-pool.rb', line 305</span>
-
-<span class='kw'>def</span> <span class='id identifier rubyid_start_collector'>start_collector</span>
-  <span class='kw'>return</span> <span class='kw'>unless</span> <span class='ivar'>@collector_port</span>
-
-  <span class='id identifier rubyid_thread_name'>thread_name</span> <span class='op'>=</span> <span class='const'>String</span><span class='period'>.</span><span class='id identifier rubyid_new'>new</span><span class='lparen'>(</span><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='embexpr_beg'>#{</span><span class='kw'>self</span><span class='period'>.</span><span class='id identifier rubyid_class'>class</span><span class='period'>.</span><span class='id identifier rubyid_name'>name</span><span class='embexpr_end'>}</span><span class='tstring_content'> collector thread</span><span class='tstring_end'>&quot;</span></span><span class='rparen'>)</span>
-  <span class='id identifier rubyid_thread_name'>thread_name</span> <span class='op'>&lt;&lt;</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'> for </span><span class='embexpr_beg'>#{</span><span class='ivar'>@name</span><span class='embexpr_end'>}</span><span class='tstring_end'>&quot;</span></span> <span class='kw'>if</span> <span class='ivar'>@name</span>
-
-  <span class='const'>Thread</span><span class='period'>.</span><span class='id identifier rubyid_new'>new</span><span class='lparen'>(</span><span class='ivar'>@collector_port</span><span class='comma'>,</span> <span class='ivar'>@result_handler</span><span class='comma'>,</span> <span class='id identifier rubyid_thread_name'>thread_name</span><span class='rparen'>)</span> <span class='kw'>do</span> <span class='op'>|</span><span class='id identifier rubyid_collector_port'>collector_port</span><span class='comma'>,</span> <span class='id identifier rubyid_result_handler'>result_handler</span><span class='comma'>,</span> <span class='id identifier rubyid_name'>name</span><span class='op'>|</span>
-    <span class='const'>Thread</span><span class='period'>.</span><span class='id identifier rubyid_current'>current</span><span class='period'>.</span><span class='id identifier rubyid_name'>name</span> <span class='op'>=</span> <span class='id identifier rubyid_name'>name</span>
-
-    <span class='id identifier rubyid_loop'>loop</span> <span class='kw'>do</span>
-      <span class='kw'>case</span> <span class='id identifier rubyid_message'>message</span> <span class='op'>=</span> <span class='id identifier rubyid_collector_port'>collector_port</span><span class='period'>.</span><span class='id identifier rubyid_receive'>receive</span>
-      <span class='kw'>when</span> <span class='const'><span class='object_link'><a href="#SHUTDOWN-constant" title="RactorPool::SHUTDOWN (constant)">SHUTDOWN</a></span></span>
-        <span class='kw'>break</span>
-      <span class='kw'>when</span> <span class='const'>WorkerError</span>
-        <span class='id identifier rubyid_warn'>warn</span> <span class='id identifier rubyid_message'>message</span><span class='period'>.</span><span class='id identifier rubyid_full_message'>full_message</span>
-      <span class='kw'>else</span>
-        <span class='id identifier rubyid_result_handler'>result_handler</span><span class='period'>.</span><span class='id identifier rubyid_call'>call</span><span class='lparen'>(</span><span class='id identifier rubyid_message'>message</span><span class='rparen'>)</span>
-      <span class='kw'>end</span>
-    <span class='kw'>end</span>
-  <span class='kw'>end</span>
-<span class='kw'>end</span></pre>
-    </td>
-  </tr>
-</table>
-</div>
-    
-      <div class="method_details ">
-  <h3 class="signature " id="start_coordinator-instance_method">
-  
-    #<strong>start_coordinator</strong>  &#x21d2; <tt>Ractor</tt> 
-  
-
-  
-
-  
-</h3><div class="docstring">
-  <div class="discussion">
-    
-
-  </div>
-</div>
-<div class="tags">
-  
-<p class="tag_title">Returns:</p>
-<ul class="return">
-  
-    <li>
-      
-      
-        <span class='type'>(<tt>Ractor</tt>)</span>
-      
-      
-      
-    </li>
-  
-</ul>
-
-</div><table class="source_code">
-  <tr>
-    <td>
-      <pre class="lines">
-
-
-213
-214
-215
-216
-217
-218
-219
-220
-221
-222
-223
-224
-225
-226
-227
-228
-229
-230
-231
-232
-233
-234
-235
-236
-237
-238
-239
-240
-241
-242
-243
-244
-245
-246
-247
-248
-249
-250
-251
-252
-253
-254
-255
-256
-257
-258
-259
-260
-261
-262
-263
-264
-265
-266
-267
-268
-269</pre>
-    </td>
-    <td>
-      <pre class="code"><span class="info file"># File 'lib/ractor-pool.rb', line 213</span>
-
-<span class='kw'>def</span> <span class='id identifier rubyid_start_coordinator'>start_coordinator</span>
-  <span class='id identifier rubyid_ractor_name'>ractor_name</span> <span class='op'>=</span> <span class='const'>String</span><span class='period'>.</span><span class='id identifier rubyid_new'>new</span><span class='lparen'>(</span><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='embexpr_beg'>#{</span><span class='kw'>self</span><span class='period'>.</span><span class='id identifier rubyid_class'>class</span><span class='period'>.</span><span class='id identifier rubyid_name'>name</span><span class='embexpr_end'>}</span><span class='tstring_content'> coordinator ractor</span><span class='tstring_end'>&quot;</span></span><span class='rparen'>)</span>
-  <span class='id identifier rubyid_ractor_name'>ractor_name</span> <span class='op'>&lt;&lt;</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'> for </span><span class='embexpr_beg'>#{</span><span class='ivar'>@name</span><span class='embexpr_end'>}</span><span class='tstring_end'>&quot;</span></span> <span class='kw'>if</span> <span class='ivar'>@name</span>
-
-  <span class='id identifier rubyid_thread_name'>thread_name</span> <span class='op'>=</span> <span class='const'>String</span><span class='period'>.</span><span class='id identifier rubyid_new'>new</span><span class='lparen'>(</span><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='embexpr_beg'>#{</span><span class='kw'>self</span><span class='period'>.</span><span class='id identifier rubyid_class'>class</span><span class='period'>.</span><span class='id identifier rubyid_name'>name</span><span class='embexpr_end'>}</span><span class='tstring_content'> coordinator thread</span><span class='tstring_end'>&quot;</span></span><span class='rparen'>)</span>
-  <span class='id identifier rubyid_thread_name'>thread_name</span> <span class='op'>&lt;&lt;</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'> for </span><span class='embexpr_beg'>#{</span><span class='ivar'>@name</span><span class='embexpr_end'>}</span><span class='tstring_end'>&quot;</span></span> <span class='kw'>if</span> <span class='ivar'>@name</span>
-
-  <span class='const'>Ractor</span><span class='period'>.</span><span class='id identifier rubyid_new'>new</span><span class='lparen'>(</span><span class='ivar'>@size</span><span class='comma'>,</span> <span class='ivar'>@collector_port</span><span class='comma'>,</span> <span class='id identifier rubyid_thread_name'>thread_name</span><span class='comma'>,</span> <span class='label'>name:</span> <span class='id identifier rubyid_ractor_name'>ractor_name</span><span class='rparen'>)</span> <span class='kw'>do</span> <span class='op'>|</span><span class='id identifier rubyid_worker_count'>worker_count</span><span class='comma'>,</span> <span class='id identifier rubyid_collector_port'>collector_port</span><span class='comma'>,</span> <span class='id identifier rubyid_thread_name'>thread_name</span><span class='op'>|</span>
-    <span class='const'>Thread</span><span class='period'>.</span><span class='id identifier rubyid_current'>current</span><span class='period'>.</span><span class='id identifier rubyid_name'>name</span> <span class='op'>=</span> <span class='id identifier rubyid_thread_name'>thread_name</span>
-
-    <span class='id identifier rubyid_work_queue'>work_queue</span> <span class='op'>=</span> <span class='lbracket'>[</span><span class='rbracket'>]</span>
-    <span class='id identifier rubyid_waiting_workers'>waiting_workers</span> <span class='op'>=</span> <span class='lbracket'>[</span><span class='rbracket'>]</span>
-    <span class='id identifier rubyid_shutdown_received'>shutdown_received</span> <span class='op'>=</span> <span class='kw'>false</span>
-    <span class='id identifier rubyid_workers_finished'>workers_finished</span> <span class='op'>=</span> <span class='int'>0</span>
-
-    <span class='id identifier rubyid_loop'>loop</span> <span class='kw'>do</span>
-      <span class='kw'>case</span> <span class='id identifier rubyid_data'>data</span> <span class='op'>=</span> <span class='const'>Ractor</span><span class='period'>.</span><span class='id identifier rubyid_receive'>receive</span>
-      <span class='kw'>when</span> <span class='const'><span class='object_link'><a href="#SHUTDOWN-constant" title="RactorPool::SHUTDOWN (constant)">SHUTDOWN</a></span></span>
-        <span class='id identifier rubyid_shutdown_received'>shutdown_received</span> <span class='op'>=</span> <span class='kw'>true</span>
-
-        <span class='id identifier rubyid_workers_finished'>workers_finished</span> <span class='op'>+=</span> <span class='id identifier rubyid_waiting_workers'>waiting_workers</span><span class='period'>.</span><span class='id identifier rubyid_size'>size</span>
-        <span class='id identifier rubyid_waiting_workers'>waiting_workers</span><span class='period'>.</span><span class='id identifier rubyid_each'>each</span> <span class='lbrace'>{</span> <span class='op'>|</span><span class='id identifier rubyid_worker'>worker</span><span class='op'>|</span> <span class='id identifier rubyid_worker'>worker</span><span class='period'>.</span><span class='id identifier rubyid_send'>send</span><span class='lparen'>(</span><span class='const'><span class='object_link'><a href="#SHUTDOWN-constant" title="RactorPool::SHUTDOWN (constant)">SHUTDOWN</a></span></span><span class='comma'>,</span> <span class='label'>move:</span> <span class='kw'>true</span><span class='rparen'>)</span> <span class='rbrace'>}</span>
-        <span class='id identifier rubyid_waiting_workers'>waiting_workers</span><span class='period'>.</span><span class='id identifier rubyid_clear'>clear</span>
-        <span class='kw'>if</span> <span class='id identifier rubyid_workers_finished'>workers_finished</span> <span class='op'>==</span> <span class='id identifier rubyid_worker_count'>worker_count</span>
-          <span class='id identifier rubyid_collector_port'>collector_port</span><span class='op'>&amp;.</span><span class='id identifier rubyid_send'>send</span><span class='lparen'>(</span><span class='const'><span class='object_link'><a href="#SHUTDOWN-constant" title="RactorPool::SHUTDOWN (constant)">SHUTDOWN</a></span></span><span class='comma'>,</span> <span class='label'>move:</span> <span class='kw'>true</span><span class='rparen'>)</span>
-          <span class='kw'>break</span>
-        <span class='kw'>end</span>
-
-      <span class='kw'>when</span> <span class='const'>Ractor</span>
-        <span class='id identifier rubyid_ractor'>ractor</span> <span class='op'>=</span> <span class='id identifier rubyid_data'>data</span>
-
-        <span class='kw'>if</span> <span class='id identifier rubyid_work_queue'>work_queue</span><span class='period'>.</span><span class='id identifier rubyid_any?'>any?</span>
-          <span class='id identifier rubyid_ractor'>ractor</span><span class='period'>.</span><span class='id identifier rubyid_send'>send</span><span class='lparen'>(</span><span class='id identifier rubyid_work_queue'>work_queue</span><span class='period'>.</span><span class='id identifier rubyid_shift'>shift</span><span class='comma'>,</span> <span class='label'>move:</span> <span class='kw'>true</span><span class='rparen'>)</span>
-        <span class='kw'>elsif</span> <span class='id identifier rubyid_shutdown_received'>shutdown_received</span>
-          <span class='id identifier rubyid_ractor'>ractor</span><span class='period'>.</span><span class='id identifier rubyid_send'>send</span><span class='lparen'>(</span><span class='const'><span class='object_link'><a href="#SHUTDOWN-constant" title="RactorPool::SHUTDOWN (constant)">SHUTDOWN</a></span></span><span class='comma'>,</span> <span class='label'>move:</span> <span class='kw'>true</span><span class='rparen'>)</span>
-
-          <span class='id identifier rubyid_workers_finished'>workers_finished</span> <span class='op'>+=</span> <span class='int'>1</span>
-          <span class='kw'>if</span> <span class='id identifier rubyid_workers_finished'>workers_finished</span> <span class='op'>==</span> <span class='id identifier rubyid_worker_count'>worker_count</span>
-            <span class='id identifier rubyid_collector_port'>collector_port</span><span class='op'>&amp;.</span><span class='id identifier rubyid_send'>send</span><span class='lparen'>(</span><span class='const'><span class='object_link'><a href="#SHUTDOWN-constant" title="RactorPool::SHUTDOWN (constant)">SHUTDOWN</a></span></span><span class='comma'>,</span> <span class='label'>move:</span> <span class='kw'>true</span><span class='rparen'>)</span>
-            <span class='kw'>break</span>
-          <span class='kw'>end</span>
-        <span class='kw'>else</span>
-          <span class='id identifier rubyid_waiting_workers'>waiting_workers</span> <span class='op'>&lt;&lt;</span> <span class='id identifier rubyid_ractor'>ractor</span>
-        <span class='kw'>end</span>
-
-      <span class='kw'>else</span>
-        <span class='id identifier rubyid_work'>work</span> <span class='op'>=</span> <span class='id identifier rubyid_data'>data</span>
-
-        <span class='kw'>if</span> <span class='id identifier rubyid_waiting_workers'>waiting_workers</span><span class='period'>.</span><span class='id identifier rubyid_any?'>any?</span>
-          <span class='id identifier rubyid_waiting_workers'>waiting_workers</span><span class='period'>.</span><span class='id identifier rubyid_shift'>shift</span><span class='period'>.</span><span class='id identifier rubyid_send'>send</span><span class='lparen'>(</span><span class='id identifier rubyid_work'>work</span><span class='comma'>,</span> <span class='label'>move:</span> <span class='kw'>true</span><span class='rparen'>)</span>
-        <span class='kw'>else</span>
-          <span class='id identifier rubyid_work_queue'>work_queue</span> <span class='op'>&lt;&lt;</span> <span class='id identifier rubyid_work'>work</span>
-        <span class='kw'>end</span>
-      <span class='kw'>end</span>
-    <span class='kw'>end</span>
-  <span class='kw'>end</span>
-<span class='kw'>end</span></pre>
-    </td>
-  </tr>
-</table>
-</div>
-    
-      <div class="method_details ">
-  <h3 class="signature " id="start_workers-instance_method">
-  
-    #<strong>start_workers</strong>  &#x21d2; <tt>Array[Ractor]</tt> 
-  
-
-  
-
-  
-</h3><div class="docstring">
-  <div class="discussion">
-    
-
-  </div>
-</div>
-<div class="tags">
-  
-<p class="tag_title">Returns:</p>
-<ul class="return">
-  
-    <li>
-      
-      
-        <span class='type'>(<tt>Array[Ractor]</tt>)</span>
-      
-      
-      
-    </li>
-  
-</ul>
-
-</div><table class="source_code">
-  <tr>
-    <td>
-      <pre class="lines">
-
-
-272
-273
-274
-275
-276
-277
-278
-279
-280
-281
-282
-283
-284
-285
-286
-287
-288
-289
-290
-291
-292
-293
-294
-295
-296
-297
-298
-299
-300
-301
-302</pre>
-    </td>
-    <td>
-      <pre class="code"><span class="info file"># File 'lib/ractor-pool.rb', line 272</span>
-
-<span class='kw'>def</span> <span class='id identifier rubyid_start_workers'>start_workers</span>
-  <span class='id identifier rubyid_result_port'>result_port</span> <span class='op'>=</span> <span class='ivar'>@collector_port</span> <span class='kw'>if</span> <span class='ivar'>@result_handler</span>
-  <span class='id identifier rubyid_error_port'>error_port</span> <span class='op'>=</span> <span class='ivar'>@collector_port</span> <span class='kw'>unless</span> <span class='ivar'>@on_error</span>
-
-  <span class='ivar'>@size</span><span class='period'>.</span><span class='id identifier rubyid_times'>times</span><span class='period'>.</span><span class='id identifier rubyid_map'>map</span> <span class='kw'>do</span> <span class='op'>|</span><span class='id identifier rubyid_index'>index</span><span class='op'>|</span>
-    <span class='id identifier rubyid_ractor_name'>ractor_name</span> <span class='op'>=</span> <span class='const'>String</span><span class='period'>.</span><span class='id identifier rubyid_new'>new</span><span class='lparen'>(</span><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='embexpr_beg'>#{</span><span class='kw'>self</span><span class='period'>.</span><span class='id identifier rubyid_class'>class</span><span class='period'>.</span><span class='id identifier rubyid_name'>name</span><span class='embexpr_end'>}</span><span class='tstring_content'> ractor </span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_index'>index</span><span class='embexpr_end'>}</span><span class='tstring_end'>&quot;</span></span><span class='rparen'>)</span>
-    <span class='id identifier rubyid_ractor_name'>ractor_name</span> <span class='op'>&lt;&lt;</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'> for </span><span class='embexpr_beg'>#{</span><span class='ivar'>@name</span><span class='embexpr_end'>}</span><span class='tstring_end'>&quot;</span></span> <span class='kw'>if</span> <span class='ivar'>@name</span>
-
-    <span class='id identifier rubyid_thread_name'>thread_name</span> <span class='op'>=</span> <span class='const'>String</span><span class='period'>.</span><span class='id identifier rubyid_new'>new</span><span class='lparen'>(</span><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='embexpr_beg'>#{</span><span class='kw'>self</span><span class='period'>.</span><span class='id identifier rubyid_class'>class</span><span class='period'>.</span><span class='id identifier rubyid_name'>name</span><span class='embexpr_end'>}</span><span class='tstring_content'> worker thread </span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_index'>index</span><span class='embexpr_end'>}</span><span class='tstring_end'>&quot;</span></span><span class='rparen'>)</span>
-    <span class='id identifier rubyid_thread_name'>thread_name</span> <span class='op'>&lt;&lt;</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'> for </span><span class='embexpr_beg'>#{</span><span class='ivar'>@name</span><span class='embexpr_end'>}</span><span class='tstring_end'>&quot;</span></span> <span class='kw'>if</span> <span class='ivar'>@name</span>
-
-    <span class='const'>Ractor</span><span class='period'>.</span><span class='id identifier rubyid_new'>new</span><span class='lparen'>(</span><span class='ivar'>@worker</span><span class='comma'>,</span> <span class='ivar'>@on_error</span><span class='comma'>,</span> <span class='id identifier rubyid_error_port'>error_port</span><span class='comma'>,</span> <span class='ivar'>@coordinator</span><span class='comma'>,</span> <span class='id identifier rubyid_result_port'>result_port</span><span class='comma'>,</span> <span class='id identifier rubyid_thread_name'>thread_name</span><span class='comma'>,</span> <span class='label'>name:</span> <span class='id identifier rubyid_ractor_name'>ractor_name</span><span class='rparen'>)</span> <span class='kw'>do</span> <span class='op'>|</span><span class='id identifier rubyid_worker'>worker</span><span class='comma'>,</span> <span class='id identifier rubyid_on_error'>on_error</span><span class='comma'>,</span> <span class='id identifier rubyid_error_port'>error_port</span><span class='comma'>,</span> <span class='id identifier rubyid_coordinator'>coordinator</span><span class='comma'>,</span> <span class='id identifier rubyid_result_port'>result_port</span><span class='comma'>,</span> <span class='id identifier rubyid_thread_name'>thread_name</span><span class='op'>|</span>
-      <span class='const'>Thread</span><span class='period'>.</span><span class='id identifier rubyid_current'>current</span><span class='period'>.</span><span class='id identifier rubyid_name'>name</span> <span class='op'>=</span> <span class='id identifier rubyid_thread_name'>thread_name</span>
-
-      <span class='id identifier rubyid_loop'>loop</span> <span class='kw'>do</span>
-        <span class='id identifier rubyid_coordinator'>coordinator</span><span class='op'>&amp;.</span><span class='id identifier rubyid_send'>send</span><span class='lparen'>(</span><span class='const'>Ractor</span><span class='period'>.</span><span class='id identifier rubyid_current'>current</span><span class='comma'>,</span> <span class='label'>move:</span> <span class='kw'>true</span><span class='rparen'>)</span>
-
-        <span class='id identifier rubyid_work'>work</span> <span class='op'>=</span> <span class='const'>Ractor</span><span class='period'>.</span><span class='id identifier rubyid_receive'>receive</span>
-        <span class='kw'>break</span> <span class='kw'>if</span> <span class='id identifier rubyid_work'>work</span> <span class='op'>==</span> <span class='const'><span class='object_link'><a href="#SHUTDOWN-constant" title="RactorPool::SHUTDOWN (constant)">SHUTDOWN</a></span></span>
-
-        <span class='kw'>begin</span>
-          <span class='id identifier rubyid_result'>result</span> <span class='op'>=</span> <span class='id identifier rubyid_worker'>worker</span><span class='period'>.</span><span class='id identifier rubyid_call'>call</span><span class='lparen'>(</span><span class='id identifier rubyid_work'>work</span><span class='rparen'>)</span>
-
-          <span class='id identifier rubyid_result_port'>result_port</span><span class='op'>&amp;.</span><span class='id identifier rubyid_send'>send</span><span class='lparen'>(</span><span class='id identifier rubyid_result'>result</span><span class='comma'>,</span> <span class='label'>move:</span> <span class='kw'>true</span><span class='rparen'>)</span>
-        <span class='kw'>rescue</span> <span class='op'>=&gt;</span> <span class='id identifier rubyid_error'>error</span>
-          <span class='id identifier rubyid_on_error'>on_error</span> <span class='op'>?</span> <span class='id identifier rubyid_on_error'>on_error</span><span class='period'>.</span><span class='id identifier rubyid_call'>call</span><span class='lparen'>(</span><span class='id identifier rubyid_error'>error</span><span class='rparen'>)</span> <span class='op'>:</span> <span class='id identifier rubyid_error_port'>error_port</span><span class='period'>.</span><span class='id identifier rubyid_send'>send</span><span class='lparen'>(</span><span class='const'>WorkerError</span><span class='period'>.</span><span class='id identifier rubyid_new'>new</span><span class='lparen'>(</span><span class='label'>full_message:</span> <span class='id identifier rubyid_error'>error</span><span class='period'>.</span><span class='id identifier rubyid_full_message'>full_message</span><span class='rparen'>)</span><span class='comma'>,</span> <span class='label'>move:</span> <span class='kw'>true</span><span class='rparen'>)</span>
-        <span class='kw'>end</span>
-      <span class='kw'>end</span>
-    <span class='kw'>end</span>
-  <span class='kw'>end</span>
-<span class='kw'>end</span></pre>
-    </td>
-  </tr>
-</table>
-</div>
-    
   </div>
 
 </div>
 
       <div id="footer">
-  Generated on Sun Oct 18 05:08:14 2026 by
+  Generated on Sun Dec 27 10:46:29 2026 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.45 (ruby-4.1.0).
+  0.9.49 (ruby-4.2.0).
 </div>
 
     </div>
